@@ -1,0 +1,49 @@
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.75rem);
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  z-index: 90;
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.56) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  color: var(--ink-primary);
+  box-shadow:
+    0 14px 32px -12px rgba(34, 42, 72, 0.24),
+    0 0 0 1px rgba(26, 33, 56, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0) scale(0.92);
+  transition:
+    opacity var(--duration-base) var(--ease-liquid),
+    transform var(--duration-base) var(--ease-liquid),
+    background var(--duration-fast) var(--ease-liquid);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.back-to-top:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translate3d(0, -3px, 0) scale(1.04);
+}
+
+.back-to-top:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}

@@ -1,0 +1,82 @@
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+.about-story {
+  padding: clamp(1.75rem, 3.5vw, 2.6rem);
+  border-radius: var(--radius-xl);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.about-story p {
+  font-size: clamp(0.98rem, 1.2vw, 1.04rem);
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.about-story p:first-child {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.pillar-card {
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pillar-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink-primary);
+  box-shadow:
+    0 6px 14px -8px rgba(34, 42, 72, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.pillar-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.pillar-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 920px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .about-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
+}

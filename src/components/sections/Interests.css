@@ -1,0 +1,58 @@
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.interest-card {
+  padding: 1.45rem;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  height: 100%;
+}
+
+.interest-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-primary);
+  box-shadow:
+    0 6px 16px -8px rgba(34, 42, 72, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  transition: transform var(--duration-base) var(--ease-liquid);
+}
+
+.interest-card:hover .interest-icon {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.interest-title {
+  font-size: 1.03rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.interest-desc {
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 1080px) {
+  .interests-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .interests-grid {
+    grid-template-columns: 1fr;
+  }
+}

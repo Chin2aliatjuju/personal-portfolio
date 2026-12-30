@@ -1,0 +1,343 @@
+/* Ambient pastel atmosphere refracted behind Liquid Glass panels */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(230, 223, 248, 0.72) 0%, transparent 46%),
+    radial-gradient(circle at 86% 12%, rgba(217, 234, 247, 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 78% 68%, rgba(215, 242, 232, 0.65) 0%, transparent 46%),
+    radial-gradient(circle at 16% 74%, rgba(252, 231, 218, 0.7) 0%, transparent 48%),
+    radial-gradient(circle at 52% 44%, rgba(246, 223, 234, 0.5) 0%, transparent 50%),
+    var(--bg-canvas);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(76px);
+  opacity: 0.72;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.ambient-orb--lavender {
+  width: 44vw;
+  height: 44vw;
+  max-width: 620px;
+  max-height: 620px;
+  top: -12vw;
+  left: -8vw;
+  background: radial-gradient(circle, rgba(220, 207, 250, 0.92), rgba(230, 223, 248, 0.15) 70%);
+  animation: orbFloatA 26s ease-in-out infinite alternate;
+}
+
+.ambient-orb--blue {
+  width: 42vw;
+  height: 42vw;
+  max-width: 580px;
+  max-height: 580px;
+  top: 6vh;
+  right: -10vw;
+  background: radial-gradient(circle, rgba(198, 225, 248, 0.9), rgba(217, 234, 247, 0.12) 70%);
+  animation: orbFloatB 30s ease-in-out infinite alternate;
+}
+
+.ambient-orb--mint {
+  width: 38vw;
+  height: 38vw;
+  max-width: 540px;
+  max-height: 540px;
+  bottom: -6vw;
+  right: 12vw;
+  background: radial-gradient(circle, rgba(198, 239, 224, 0.85), rgba(215, 242, 232, 0.1) 70%);
+  animation: orbFloatC 28s ease-in-out infinite alternate;
+}
+
+.ambient-orb--peach {
+  width: 36vw;
+  height: 36vw;
+  max-width: 520px;
+  max-height: 520px;
+  bottom: 14vh;
+  left: -6vw;
+  background: radial-gradient(circle, rgba(252, 218, 198, 0.86), rgba(252, 231, 218, 0.12) 70%);
+  animation: orbFloatA 32s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-orb--pink {
+  width: 30vw;
+  height: 30vw;
+  max-width: 420px;
+  max-height: 420px;
+  top: 42vh;
+  left: 36vw;
+  background: radial-gradient(circle, rgba(246, 209, 227, 0.65), rgba(246, 223, 234, 0.08) 70%);
+  animation: orbFloatB 24s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes orbFloatA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
+}
+
+@keyframes orbFloatB {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3.5vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes orbFloatC {
+  from { transform: translate3d(0, 0, 0) scale(1.02); }
+  to { transform: translate3d(-2.5vw, -3.5vh, 0) scale(0.96); }
+}
+
+/* Core frosted Liquid Glass surface */
+.glass-surface {
+  position: relative;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--glass-shadow),
+    0 0 0 1px var(--glass-border-outer);
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-liquid),
+    box-shadow var(--duration-base) var(--ease-liquid),
+    border-color var(--duration-base) var(--ease-liquid),
+    background-color var(--duration-base) var(--ease-liquid);
+}
+
+/* Delicate top-left specular glass reflection */
+.glass-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 30%,
+    transparent 56%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-liquid);
+}
+
+.glass-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    var(--glass-shadow-hover),
+    0 0 0 1px rgba(26, 33, 56, 0.085);
+}
+
+.glass-interactive:hover::before {
+  opacity: 0.96;
+}
+
+/* Subtle pastel surface tints for cards — never harsh borders */
+.tint-lavender {
+  background: linear-gradient(145deg, rgba(242, 237, 253, 0.74) 0%, rgba(255, 255, 255, 0.54) 100%);
+}
+
+.tint-blue {
+  background: linear-gradient(145deg, rgba(232, 243, 252, 0.74) 0%, rgba(255, 255, 255, 0.54) 100%);
+}
+
+.tint-mint {
+  background: linear-gradient(145deg, rgba(230, 247, 240, 0.74) 0%, rgba(255, 255, 255, 0.54) 100%);
+}
+
+.tint-peach {
+  background: linear-gradient(145deg, rgba(253, 240, 231, 0.76) 0%, rgba(255, 255, 255, 0.54) 100%);
+}
+
+.tint-pink {
+  background: linear-gradient(145deg, rgba(250, 234, 242, 0.74) 0%, rgba(255, 255, 255, 0.54) 100%);
+}
+
+.tint-neutral {
+  background: var(--glass-bg);
+}
+
+/* Liquid Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform var(--duration-fast) var(--ease-liquid),
+    box-shadow var(--duration-base) var(--ease-liquid),
+    background var(--duration-base) var(--ease-liquid),
+    color var(--duration-fast) var(--ease-liquid);
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #272c3c 0%, #171a24 100%);
+  color: var(--ink-inverse);
+  box-shadow: var(--shadow-button-primary);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #32384c 0%, #1e222f 100%);
+  box-shadow:
+    0 16px 32px -12px rgba(23, 26, 36, 0.5),
+    0 4px 10px rgba(23, 26, 36, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-glass {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  color: var(--ink-primary);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 26px -14px rgba(34, 42, 72, 0.18),
+    0 0 0 1px rgba(26, 33, 56, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.74) 100%
+  );
+  box-shadow:
+    0 16px 34px -16px rgba(34, 42, 72, 0.22),
+    0 0 0 1px rgba(26, 33, 56, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.btn-glass:active {
+  transform: translateY(0);
+}
+
+/* Filter Pill */
+.filter-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  background: rgba(255, 255, 255, 0.46);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(26, 33, 56, 0.06);
+  transition:
+    background var(--duration-base) var(--ease-liquid),
+    color var(--duration-fast) var(--ease-liquid),
+    transform var(--duration-fast) var(--ease-liquid),
+    box-shadow var(--duration-base) var(--ease-liquid);
+}
+
+.filter-pill:hover {
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.filter-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.filter-pill[aria-pressed='true'] {
+  background: linear-gradient(180deg, #272c3c 0%, #171a24 100%);
+  color: var(--ink-inverse);
+  border-color: transparent;
+  box-shadow:
+    0 8px 20px -10px rgba(23, 26, 36, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--duration-slow) var(--ease-liquid),
+    transform var(--duration-slow) var(--ease-liquid);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.filter-enter {
+  animation: filterCardIn 320ms var(--ease-liquid) both;
+}
+
+@keyframes filterCardIn {
+  from {
+    opacity: 0.2;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none !important;
+  }
+
+  .reveal,
+  .filter-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .glass-surface,
+  .btn,
+  .filter-pill {
+    transition: none !important;
+  }
+}
