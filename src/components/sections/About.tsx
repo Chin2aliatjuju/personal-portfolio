@@ -9,9 +9,10 @@ export function About() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">About Me</span>
+            <span className="section-eyebrow">01 / About Me</span>
             <h2 id="about-heading" className="section-title">
-              Curious across engineering, ideas, and visual craft.
+              Curious across engineering,{' '}
+              <em className="serif-accent">ideas, and visual craft.</em>
             </h2>
             <p className="section-subtitle">
               Blending technical rigor with wide-ranging curiosity about how technology,
@@ -33,7 +34,7 @@ export function About() {
             {profile.aboutPillars.map((pillar, idx) => (
               <Reveal key={pillar.title} delayMs={100 + idx * 60}>
                 <div className={`glass-surface glass-interactive tint-${pillar.tint} pillar-card`}>
-                  <div className="pillar-icon">
+                  <div className={`pillar-icon icon-chip--${pillar.tint}`}>
                     <DynamicIcon name={pillar.icon} size={20} />
                   </div>
                   <div>

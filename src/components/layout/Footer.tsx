@@ -12,7 +12,9 @@ export function Footer() {
           <div className="footer-top">
             <div className="footer-brand">
               <p className="footer-name">{profile.name}</p>
-              <p className="footer-tagline">{profile.footerTagline}</p>
+              <p className="footer-tagline serif-accent" style={{ fontSize: '1.35rem', color: 'var(--ink-primary)' }}>
+                {profile.footerTagline}
+              </p>
             </div>
 
             <nav aria-label="Footer navigation">

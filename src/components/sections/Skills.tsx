@@ -17,9 +17,9 @@ export function Skills() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">Skills</span>
+            <span className="section-eyebrow">03 / Skills</span>
             <h2 id="skills-heading" className="section-title">
-              A cross-disciplinary toolkit.
+              A cross-disciplinary <em className="serif-accent">toolkit.</em>
             </h2>
             <p className="section-subtitle">
               Foundational capabilities spanning electrical engineering, programming,
@@ -63,7 +63,7 @@ export function Skills() {
               className={`glass-surface glass-interactive tint-${group.tint} skill-group-card filter-enter`}
             >
               <div className="skill-group-header">
-                <div className="skill-group-icon">
+                <div className={`skill-group-icon icon-chip--${group.tint}`}>
                   <DynamicIcon name={group.icon} size={22} />
                 </div>
                 <div>

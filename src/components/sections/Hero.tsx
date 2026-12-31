@@ -15,7 +15,15 @@ export function Hero() {
             <p className="hero-name hero-stagger hero-stagger--1">{profile.name}</p>
 
             <h1 className="hero-headline hero-stagger hero-stagger--2">
-              {profile.headline}
+              <span className="hero-headline-line">
+                Engineer <em className="serif-accent">by Education.</em>
+              </span>
+              <span className="hero-headline-line">
+                Explorer <em className="serif-accent">by Curiosity.</em>
+              </span>
+              <span className="hero-headline-line">
+                Creator <em className="serif-accent">by Passion.</em>
+              </span>
             </h1>
 
             <p className="hero-intro hero-stagger hero-stagger--3">
@@ -78,7 +86,7 @@ export function Hero() {
 
           <div className="hero-visual hero-stagger hero-stagger--portrait">
             <div className="portrait-halo" aria-hidden="true" />
-            <figure className="glass-surface portrait-card tint-neutral">
+            <figure className="glass-surface glass-interactive portrait-card tint-neutral">
               <div className="portrait-media">
                 <img
                   src={profile.photoUrl}

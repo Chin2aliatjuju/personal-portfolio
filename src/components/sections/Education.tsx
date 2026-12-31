@@ -9,9 +9,9 @@ export function Education() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">Education</span>
+            <span className="section-eyebrow">02 / Education</span>
             <h2 id="education-heading" className="section-title">
-              Academic foundation.
+              Academic <em className="serif-accent">foundation.</em>
             </h2>
             <p className="section-subtitle">
               Where formal engineering fundamentals met lifelong curiosity across technology,

@@ -90,9 +90,9 @@ export function Contact({ onNotify }: ContactProps) {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">Contact</span>
+            <span className="section-eyebrow">08 / Contact</span>
             <h2 id="contact-heading" className="section-title">
-              Let&apos;s start a conversation.
+              Let&apos;s start <em className="serif-accent">a conversation.</em>
             </h2>
             <p className="section-subtitle">
               Whether it&apos;s engineering, creative collaboration, emerging technology, or
@@ -104,9 +104,9 @@ export function Contact({ onNotify }: ContactProps) {
         <div className="contact-layout">
           <div className="contact-info">
             <Reveal delayMs={50}>
-              <div className="glass-surface glass-interactive tint-blue contact-card">
+              <div className="glass-surface glass-interactive tint-mint contact-card">
                 <div className="contact-card-head">
-                  <div className="contact-icon">
+                  <div className="contact-icon icon-chip--mint">
                     <Mail size={19} strokeWidth={1.8} aria-hidden="true" />
                   </div>
                   <div>
@@ -140,9 +140,9 @@ export function Contact({ onNotify }: ContactProps) {
 
             {featuredSocial && (
               <Reveal delayMs={110}>
-                <div className="glass-surface glass-interactive tint-lavender contact-card">
+                <div className="glass-surface glass-interactive tint-peach contact-card">
                   <div className="contact-card-head">
-                    <div className="contact-icon">
+                    <div className="contact-icon icon-chip--peach">
                       <SocialBrandIcon platform={featuredSocial.platform} size={19} />
                     </div>
                     <div>

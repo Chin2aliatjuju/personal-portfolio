@@ -10,7 +10,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Engineering',
     subtitle: 'Core electrical foundations, systems intuition, and practical diagnostics.',
     icon: 'Zap',
-    tint: 'blue',
+    tint: 'mint',
     skills: [
       { name: 'Electrical fundamentals', context: 'Core theory, units, and principles' },
       { name: 'AC/DC circuits', context: 'Analysis, behaviour, and networks' },
@@ -55,7 +55,7 @@ export const skillGroups: SkillGroup[] = [
     title: 'Business & Digital',
     subtitle: 'Understanding audiences, strategy, research, and leverage through AI.',
     icon: 'BarChart3',
-    tint: 'mint',
+    tint: 'blue',
     skills: [
       { name: 'Digital marketing fundamentals', context: 'Channels, positioning, and funnels' },
       { name: 'Social media strategy', context: 'Format fit, consistency, and distribution' },

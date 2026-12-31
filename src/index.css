@@ -9,7 +9,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  scroll-padding-top: calc(var(--nav-height) + 18px);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -62,8 +62,8 @@ h4 {
   margin: 0;
   font-family: var(--font-display);
   color: var(--ink-primary);
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+  letter-spacing: -0.028em;
+  line-height: 1.14;
 }
 
 p {
@@ -109,33 +109,45 @@ textarea {
 }
 
 .section-header {
-  max-width: 680px;
-  margin-bottom: clamp(2.2rem, 4.5vw, 3.25rem);
+  max-width: 720px;
+  margin-bottom: clamp(2.2rem, 4.5vw, 3.35rem);
 }
 
+/* Numbered Editorial Section Eyebrow */
 .section-eyebrow {
-  display: inline-block;
-  margin-bottom: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
 
+.section-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4bd49c, #ff9f5a);
+}
+
 .section-title {
-  font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+  font-size: clamp(2.05rem, 4.2vw, 3.2rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
 .section-subtitle {
-  margin-top: 0.9rem;
+  margin-top: 1rem;
   font-size: clamp(1rem, 1.35vw, 1.09rem);
   color: var(--ink-secondary);
-  line-height: 1.65;
+  line-height: 1.66;
+  max-width: 60ch;
 }
 
 /* Toast Notification */
@@ -150,7 +162,7 @@ textarea {
   gap: 0.55rem;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-pill);
-  background: rgba(23, 26, 36, 0.9);
+  background: rgba(20, 24, 33, 0.92);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
   color: var(--ink-inverse);
@@ -169,7 +181,6 @@ textarea {
   transform: translate3d(-50%, 0, 0);
 }
 
-/* Screen-reader only */
 .sr-only {
   position: absolute;
   width: 1px;

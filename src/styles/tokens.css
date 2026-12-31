@@ -1,83 +1,102 @@
 :root {
-  /* Sophisticated Pastel Palette */
-  --pastel-lavender: #e6dff8;
-  --pastel-lavender-soft: #f0ecfb;
-  --pastel-blue: #d9eaf7;
-  --pastel-blue-soft: #e9f3fb;
-  --pastel-mint: #d7f2e8;
-  --pastel-mint-soft: #e9f8f2;
-  --pastel-peach: #fce7da;
-  --pastel-peach-soft: #fdf2eb;
-  --pastel-white: #faf9f6;
-  --pastel-pink: #f6dfea;
-  --pastel-pink-soft: #fbeef4;
+  /* Colorful Yet Airy Pastel Palette — Light Green & Light Orange Featured */
+  --pastel-mint: #b8f1d7;
+  --pastel-mint-soft: #dff9ec;
+  --pastel-mint-accent: #2ba876;
 
-  /* Canvas & Text (WCAG AA compliant contrast on frosted white surfaces) */
-  --bg-canvas: #faf9f6;
-  --ink-primary: #171a24;
-  --ink-secondary: #394052;
-  --ink-muted: #525a6e;
-  --ink-inverse: #faf9f6;
+  --pastel-orange: #ffd5ab;
+  --pastel-orange-soft: #fff0e0;
+  --pastel-orange-accent: #de7a28;
 
-  /* Subtle Liquid Glass Material Tokens */
+  --pastel-peach: #ffd8c2;
+  --pastel-peach-soft: #fff1e8;
+
+  --pastel-blue: #c3e3ff;
+  --pastel-blue-soft: #e5f3ff;
+  --pastel-blue-accent: #2f7ec4;
+
+  --pastel-lavender: #dcd1ff;
+  --pastel-lavender-soft: #f0ebff;
+  --pastel-lavender-accent: #6c53c7;
+
+  --pastel-pink: #ffd1e3;
+  --pastel-pink-soft: #ffedf4;
+  --pastel-pink-accent: #c84b82;
+
+  --pastel-butter: #fff0b3;
+  --pastel-butter-soft: #fff8db;
+
+  --pastel-white: #fcfbf7;
+
+  /* Canvas & High-Contrast Editorial Inks */
+  --bg-canvas: #fcfbf7;
+  --ink-primary: #141821;
+  --ink-secondary: #363d4f;
+  --ink-muted: #51596e;
+  --ink-inverse: #fcfbf7;
+
+  /* Crystal-Clear Apple Liquid Glass Tokens */
   --glass-bg: linear-gradient(
-    145deg,
+    142deg,
     rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.48) 54%,
-    rgba(255, 255, 255, 0.62) 100%
+    rgba(255, 255, 255, 0.36) 52%,
+    rgba(255, 255, 255, 0.58) 100%
   );
   --glass-bg-strong: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(255, 255, 255, 0.64) 60%,
-    rgba(255, 255, 255, 0.78) 100%
+    148deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.58) 58%,
+    rgba(255, 255, 255, 0.76) 100%
   );
-  --glass-bg-subtle: rgba(255, 255, 255, 0.42);
-  --glass-border: rgba(255, 255, 255, 0.82);
-  --glass-border-outer: rgba(26, 33, 56, 0.065);
-  --glass-blur: 22px;
-  --glass-saturate: 165%;
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-border-outer: rgba(20, 24, 33, 0.065);
+  --glass-blur: 24px;
+  --glass-saturate: 190%;
 
   --glass-shadow:
-    0 18px 44px -20px rgba(34, 42, 72, 0.14),
-    0 6px 18px -6px rgba(34, 42, 72, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.42);
+    0 20px 46px -20px rgba(24, 32, 58, 0.14),
+    0 6px 18px -6px rgba(24, 32, 58, 0.06),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.48),
+    inset 1px 0 0 rgba(255, 255, 255, 0.65);
 
   --glass-shadow-hover:
-    0 28px 60px -22px rgba(34, 42, 72, 0.19),
-    0 10px 24px -8px rgba(34, 42, 72, 0.08),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+    0 30px 64px -22px rgba(24, 32, 58, 0.2),
+    0 12px 28px -10px rgba(24, 32, 58, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.6),
+    inset 1px 0 0 rgba(255, 255, 255, 0.85);
 
   --shadow-button-primary:
-    0 10px 26px -10px rgba(23, 26, 36, 0.42),
-    0 2px 6px rgba(23, 26, 36, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 12px 28px -10px rgba(20, 24, 33, 0.42),
+    0 2px 6px rgba(20, 24, 33, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 
-  /* Typography */
+  /* Editorial Typography Pairing */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing & Radii */
   --container-max: 1180px;
-  --section-py: clamp(4.5rem, 8vw, 7.25rem);
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 26px;
-  --radius-xl: 32px;
+  --section-py: clamp(4.5rem, 8.2vw, 7.5rem);
+  --radius-sm: 13px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 34px;
   --radius-pill: 9999px;
 
-  /* Motion */
+  /* Liquid Motion Curves */
   --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 320ms;
-  --duration-slow: 680ms;
+  --ease-crystal: cubic-bezier(0.16, 1.12, 0.32, 1);
+  --duration-fast: 190ms;
+  --duration-base: 360ms;
+  --duration-slow: 720ms;
 
   /* Focus ring */
-  --focus-ring: 0 0 0 3px rgba(74, 92, 168, 0.32);
+  --focus-ring: 0 0 0 3px rgba(43, 168, 118, 0.34);
 
   /* Navbar height */
-  --nav-height: 72px;
+  --nav-height: 74px;
 }

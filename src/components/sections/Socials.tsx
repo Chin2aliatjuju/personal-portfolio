@@ -17,9 +17,17 @@ export function Socials() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">Social Media</span>
+            <span className="section-eyebrow">07 / Social Media</span>
             <h2 id="social-heading" className="section-title">
-              {isSingle ? 'Follow along on YouTube.' : 'Connect across platforms.'}
+              {isSingle ? (
+                <>
+                  Follow along <em className="serif-accent">on YouTube.</em>
+                </>
+              ) : (
+                <>
+                  Connect across <em className="serif-accent">platforms.</em>
+                </>
+              )}
             </h2>
             <p className="section-subtitle">
               {isSingle
@@ -42,7 +50,7 @@ export function Socials() {
               >
                 {isSingle ? (
                   <>
-                    <div className="social-icon-wrap">
+                    <div className={`social-icon-wrap icon-chip--${social.tint}`}>
                       <SocialBrandIcon platform={social.platform} size={24} />
                     </div>
                     <div className="social-card-body">

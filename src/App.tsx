@@ -12,6 +12,7 @@ import { Projects } from './components/sections/Projects';
 import { Skills } from './components/sections/Skills';
 import { Socials } from './components/sections/Socials';
 import { BackToTop } from './components/ui/BackToTop';
+import { LiquidEffects } from './components/ui/LiquidEffects';
 
 export function App() {
   const [toastMessage, setToastMessage] = useState<string>('');
@@ -45,6 +46,7 @@ export function App() {
       </a>
 
       <AmbientBackdrop />
+      <LiquidEffects />
       <Navbar />
 
       <main id="main-content" className="page-main">

@@ -29,9 +29,17 @@ export function ContentCreation() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">Content Creation</span>
+            <span className="section-eyebrow">06 / Content Creation</span>
             <h2 id="content-heading" className="section-title">
-              {instagram ? 'YouTube & Instagram showcase.' : 'YouTube showcase.'}
+              {instagram ? (
+                <>
+                  YouTube &amp; Instagram <em className="serif-accent">showcase.</em>
+                </>
+              ) : (
+                <>
+                  YouTube <em className="serif-accent">showcase.</em>
+                </>
+              )}
             </h2>
             <p className="section-subtitle">
               A home for visual essays, engineering explainers, filmmaking studies, and

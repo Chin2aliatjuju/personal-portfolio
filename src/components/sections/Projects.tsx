@@ -19,9 +19,9 @@ export function Projects() {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">Projects</span>
+            <span className="section-eyebrow">05 / Projects</span>
             <h2 id="projects-heading" className="section-title">
-              Experiments &amp; builds.
+              Experiments <em className="serif-accent">&amp; builds.</em>
             </h2>
             <p className="section-subtitle">
               A dedicated showcase ready for engineering projects, AI experiments, creative
@@ -53,8 +53,8 @@ export function Projects() {
 
         {filteredProjects.length === 0 ? (
           <Reveal delayMs={80}>
-            <div className="glass-surface tint-lavender projects-empty" role="status">
-              <div className="projects-empty-icon" aria-hidden="true">
+            <div className="glass-surface glass-interactive tint-mint projects-empty" role="status">
+              <div className="projects-empty-icon icon-chip--peach" aria-hidden="true">
                 <Hammer size={24} strokeWidth={1.75} />
               </div>
               <h3 className="projects-empty-title">
