@@ -30,7 +30,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Accessibility Skip Link */
@@ -95,6 +95,7 @@ textarea {
 .page-main {
   position: relative;
   z-index: 1;
+  padding-top: var(--nav-height);
 }
 
 .container {

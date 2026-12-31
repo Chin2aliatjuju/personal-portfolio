@@ -1,6 +1,8 @@
 .navbar-wrapper {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   padding: 0.9rem clamp(0.9rem, 3vw, 1.75rem) 0.45rem;
   transition: padding var(--duration-base) var(--ease-liquid);
