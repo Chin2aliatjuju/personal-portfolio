@@ -31,6 +31,8 @@ export function Contact({ onNotify }: ContactProps) {
   const [copied, setCopied] = useState(false);
 
   const linkedin = getSocialById('linkedin');
+  const youtube = getSocialById('youtube');
+  const featuredSocial = linkedin || youtube;
 
   const handleCopyEmail = async () => {
     try {
@@ -136,34 +138,38 @@ export function Contact({ onNotify }: ContactProps) {
               </div>
             </Reveal>
 
-            {linkedin && (
+            {featuredSocial && (
               <Reveal delayMs={110}>
                 <div className="glass-surface glass-interactive tint-lavender contact-card">
                   <div className="contact-card-head">
                     <div className="contact-icon">
-                      <SocialBrandIcon platform="LinkedIn" size={19} />
+                      <SocialBrandIcon platform={featuredSocial.platform} size={19} />
                     </div>
                     <div>
-                      <p className="contact-card-label">LinkedIn</p>
+                      <p className="contact-card-label">{featuredSocial.label}</p>
                       <a
-                        id="contact-linkedin-link"
-                        href={linkedin.url}
+                        id={`contact-${featuredSocial.id}-link`}
+                        href={featuredSocial.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="contact-card-value"
                       >
-                        {linkedin.handle}
+                        {featuredSocial.handle}
                       </a>
                     </div>
                   </div>
                   <div className="contact-card-actions">
                     <a
-                      href={linkedin.url}
+                      href={featuredSocial.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-glass"
                     >
-                      <span>View LinkedIn Profile</span>
+                      <span>
+                        {featuredSocial.platform === 'LinkedIn'
+                          ? 'View LinkedIn Profile'
+                          : 'Visit YouTube Channel'}
+                      </span>
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
                   </div>
@@ -262,7 +268,7 @@ export function Contact({ onNotify }: ContactProps) {
                     <span>Send Message</span>
                   </button>
                   <span className="form-note">
-                    Uses mailto fallback (no backend required).
+                    Opens your email app with your message ready to send.
                   </span>
                 </div>
               </form>

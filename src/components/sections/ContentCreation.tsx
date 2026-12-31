@@ -14,6 +14,11 @@ export function ContentCreation() {
   const youtube = getSocialById('youtube');
   const instagram = getSocialById('instagram');
 
+  const availablePlatforms = Array.from(
+    new Set(contentItems.map((item) => item.platform))
+  ) as ContentPlatform[];
+  const showPlatformFilters = availablePlatforms.length > 1;
+
   const visibleItems =
     filter === 'All'
       ? contentItems
@@ -26,32 +31,36 @@ export function ContentCreation() {
           <div className="section-header">
             <span className="section-eyebrow">Content Creation</span>
             <h2 id="content-heading" className="section-title">
-              YouTube &amp; Instagram showcase.
+              {instagram ? 'YouTube & Instagram showcase.' : 'YouTube showcase.'}
             </h2>
             <p className="section-subtitle">
-              A home for visual essays, engineering explainers, cinematography experiments,
-              and short-form storytelling—easily expandable as new videos go live.
+              A home for visual essays, engineering explainers, filmmaking studies, and
+              ideas about how the world works.
             </p>
           </div>
         </Reveal>
 
         <Reveal delayMs={40}>
           <div className="content-header-row">
-            <div className="content-filters" role="group" aria-label="Filter content by platform">
-              {(['All', 'YouTube', 'Instagram'] as FilterValue[]).map((value) => (
-                <button
-                  key={value}
-                  id={`content-filter-${value.toLowerCase()}`}
-                  type="button"
-                  className="filter-pill"
-                  aria-pressed={filter === value}
-                  onClick={() => setFilter(value)}
-                >
-                  {value !== 'All' && <SocialBrandIcon platform={value} size={15} />}
-                  <span>{value}</span>
-                </button>
-              ))}
-            </div>
+            {showPlatformFilters ? (
+              <div className="content-filters" role="group" aria-label="Filter content by platform">
+                {(['All', ...availablePlatforms] as FilterValue[]).map((value) => (
+                  <button
+                    key={value}
+                    id={`content-filter-${value.toLowerCase()}`}
+                    type="button"
+                    className="filter-pill"
+                    aria-pressed={filter === value}
+                    onClick={() => setFilter(value)}
+                  >
+                    {value !== 'All' && <SocialBrandIcon platform={value} size={15} />}
+                    <span>{value}</span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div />
+            )}
 
             <div className="content-channel-links">
               {youtube && (
@@ -60,10 +69,10 @@ export function ContentCreation() {
                   href={youtube.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-glass"
+                  className="btn btn-primary"
                 >
                   <SocialBrandIcon platform="YouTube" size={17} />
-                  <span>YouTube Channel</span>
+                  <span>Visit YouTube Channel</span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               )}

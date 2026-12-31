@@ -1,10 +1,12 @@
-import { ArrowDownRight, Download } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { profile } from '../../data/profile';
 import { socialLinks } from '../../data/socials';
 import { SocialBrandIcon } from '../icons/BrandIcons';
 import './Hero.css';
 
 export function Hero() {
+  const isSingleSocial = socialLinks.length === 1;
+
   return (
     <section id="top" className="hero-section" aria-label="Introduction">
       <div className="container">
@@ -37,22 +39,41 @@ export function Hero() {
               </a>
             </div>
 
-            <div className="hero-socials hero-stagger hero-stagger--5" aria-label="Social profiles">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.id}
-                  id={`hero-social-${social.id}`}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hero-social-link"
-                  aria-label={`${social.label} (opens in a new tab)`}
-                  title={social.label}
-                >
-                  <SocialBrandIcon platform={social.platform} size={18} />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="hero-socials hero-stagger hero-stagger--5" aria-label="Social profiles">
+                {socialLinks.map((social) =>
+                  isSingleSocial ? (
+                    <a
+                      key={social.id}
+                      id={`hero-social-${social.id}`}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hero-social-pill"
+                      aria-label={`${social.label} ${social.handle} (opens in a new tab)`}
+                    >
+                      <SocialBrandIcon platform={social.platform} size={18} />
+                      <span>{social.label}</span>
+                      <span className="hero-social-handle">{social.handle}</span>
+                      <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a
+                      key={social.id}
+                      id={`hero-social-${social.id}`}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hero-social-link"
+                      aria-label={`${social.label} (opens in a new tab)`}
+                      title={social.label}
+                    >
+                      <SocialBrandIcon platform={social.platform} size={18} />
+                    </a>
+                  )
+                )}
+              </div>
+            )}
           </div>
 
           <div className="hero-visual hero-stagger hero-stagger--portrait">
@@ -62,8 +83,8 @@ export function Hero() {
                 <img
                   src={profile.photoUrl}
                   alt={profile.photoAlt}
-                  width={864}
-                  height={1152}
+                  width={821}
+                  height={1024}
                   decoding="async"
                   fetchPriority="high"
                   className="portrait-image"

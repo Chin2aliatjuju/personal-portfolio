@@ -1,20 +1,21 @@
 import type { SocialLink } from '../types/portfolio';
 
 /**
- * Editable social media profiles.
- * Replace each placeholder URL and handle with your real profile link.
+ * Active social media profiles.
+ * Currently showing YouTube only — uncomment the entries below and paste your
+ * real URLs whenever you create those accounts.
  */
 export const socialLinks: SocialLink[] = [
   {
     id: 'youtube',
     platform: 'YouTube',
     label: 'YouTube',
-    handle: '@your-channel',
-    url: 'https://www.youtube.com/@your-channel',
-    description: 'Long-form explainers, tech, and visual essays',
+    handle: '@macoonoasprena',
+    url: 'https://www.youtube.com/@macoonoasprena',
+    description: 'Explainers, emerging technology, ideas, and visual storytelling',
     tint: 'pink',
-    isPlaceholder: true,
   },
+  /*
   {
     id: 'instagram',
     platform: 'Instagram',
@@ -23,7 +24,6 @@ export const socialLinks: SocialLink[] = [
     url: 'https://www.instagram.com/your-handle/',
     description: 'Short-form reels, cinematography, and snapshots',
     tint: 'peach',
-    isPlaceholder: true,
   },
   {
     id: 'linkedin',
@@ -33,7 +33,6 @@ export const socialLinks: SocialLink[] = [
     url: 'https://www.linkedin.com/in/your-profile/',
     description: 'Education, career updates, and professional network',
     tint: 'blue',
-    isPlaceholder: true,
   },
   {
     id: 'x',
@@ -43,7 +42,6 @@ export const socialLinks: SocialLink[] = [
     url: 'https://x.com/your-handle',
     description: 'Notes on engineering, AI, business, and ideas',
     tint: 'lavender',
-    isPlaceholder: true,
   },
   {
     id: 'github',
@@ -53,8 +51,8 @@ export const socialLinks: SocialLink[] = [
     url: 'https://github.com/your-username',
     description: 'Code experiments, scripts, and upcoming projects',
     tint: 'mint',
-    isPlaceholder: true,
   },
+  */
 ];
 
 export const getSocialById = (id: SocialLink['id']) =>

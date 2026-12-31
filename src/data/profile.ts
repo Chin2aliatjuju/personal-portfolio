@@ -2,23 +2,24 @@ import type { ProfileData } from '../types/portfolio';
 
 /**
  * Editable personal profile information.
- * Replace placeholder values (like name, email, and photo) with your real details.
+ * Update your email or other details here anytime.
  */
 export const profile: ProfileData = {
-  name: '[YOUR NAME]',
-  monogram: 'YN',
+  name: 'Lingaraj Pradhan',
+  monogram: 'LP',
   headline: 'Engineer by Education. Explorer by Curiosity. Creator by Passion.',
   introduction:
     "I'm an Electrical and Computer Engineering graduate passionate about science, emerging technologies, business, creative media and understanding how the world works.",
-  location: 'Odisha, India',
+  location: 'Cuttack, Odisha, India',
+  // Replace with the public professional email you'd like visitors to see.
   email: 'your.email@example.com',
-  // Replace public/assets/portrait.webp with your own professional photo (or update this path).
-  photoUrl: './assets/portrait.webp',
-  photoAlt: 'Portrait placeholder for [YOUR NAME] — replace with your own photograph in public/assets/portrait.webp',
-  photoIsPlaceholder: true,
-  // Replace public/resume.pdf with your final resume PDF anytime.
+  // Cache-busted path so browsers immediately load your updated photograph.
+  photoUrl: './assets/portrait.webp?v=2',
+  photoAlt: 'Portrait of Lingaraj Pradhan, Electrical and Computer Engineering graduate',
+  photoIsPlaceholder: false,
+  // Replace public/resume.pdf anytime with a newer PDF resume.
   resumeUrl: './resume.pdf',
-  resumeFileName: 'Resume-Placeholder.pdf',
+  resumeFileName: 'Lingaraj-Pradhan-Resume.pdf',
   aboutParagraphs: [
     'My foundation lies in Electrical and Computer Engineering, shaped during my B.Tech at ABIT, Cuttack, Odisha (2022–2025). Engineering taught me how to think from first principles—breaking complex systems down into fundamentals, signals, circuits, and structured logic.',
     'Beyond hardware and code, I am deeply curious about science, space, physics, and emerging technologies—especially how artificial intelligence is reshaping the way we learn, design, and solve problems.',

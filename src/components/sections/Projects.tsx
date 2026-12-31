@@ -62,12 +62,9 @@ export function Projects() {
               </h3>
               <p className="projects-empty-note">
                 {activeCategory === 'All'
-                  ? 'This space is intentionally kept free of placeholder work. As new builds are completed, they will appear here with images, tech stacks, GitHub repositories, and live links.'
+                  ? 'New engineering builds, AI experiments, and creative projects are currently in progress and will be showcased here with descriptions, technologies, and links.'
                   : `No published ${activeCategory} projects yet. New experiments in this category will appear here as soon as they are ready.`}
               </p>
-              <span className="projects-empty-meta">
-                Editable in src/data/projects.ts
-              </span>
             </div>
           </Reveal>
         ) : (
